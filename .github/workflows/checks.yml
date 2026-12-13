@@ -66,4 +66,4 @@ jobs:
       - name: Check TODOs
         uses: open-atmos/devops_tests/actions/check-todos@main
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
