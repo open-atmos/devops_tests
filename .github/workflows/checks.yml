@@ -55,9 +55,15 @@ jobs:
         run: pytest -vv -rP -We . -k "not test_todos_annotated"
 
   check-todos:
-    uses: open-atmos/devops_tests/actions/check-todos@main
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       issues: read
-    secrets:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check TODOs
+        uses: open-atmos/devops_tests/actions/check-todos@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
